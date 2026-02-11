@@ -20,7 +20,12 @@ st.caption(
 # SAFETY CHECK: API KEY MUST EXIST
 # -------------------------------------------------
 
-client = OpenAI(api_key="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")
+#client = OpenAI(api_key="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")
+if "OPENAI_API_KEY" not in st.secrets:
+    st.error("OpenAI API key not found. Please configure Streamlit Secrets.")
+    st.stop()
+
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
 # -------------------------------------------------
 # LOCKED GOVERNMENT AGENT PROMPT
@@ -144,3 +149,4 @@ st.markdown(
     All outputs are subject to officer verification and approval.
     """
 )
+
